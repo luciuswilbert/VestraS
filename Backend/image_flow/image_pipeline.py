@@ -1,20 +1,23 @@
 import os
 import base64
-import json
 import uuid
 import time
 from datetime import datetime
 from mimetypes import guess_type
 from openai import AzureOpenAI
 from dotenv import load_dotenv
+import sys
+sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
+from Backend.db import save_to_db
+from upload import upload_to_blob
 
 load_dotenv()
 
 CHAT_ENDPOINT = os.getenv("AOAI_ENDPOINT")
 CHAT_KEY = os.getenv("AOAI_KEY")
-CHAT_DEPLOYMENT = "gpt-4o"
+CHAT_DEPLOYMENT = os.getenv("AOAI_CHAT_DEPLOYMENT")
 
-EMBED_ENDPOINT = os.getenv("AOAI_EMBEDDING_ENDPOINT")
+EMBED_ENDPOINT = os.getenv("AOAI_ENDPOINT")
 EMBED_KEY = os.getenv("AOAI_KEY")
 EMBED_DEPLOYMENT = os.getenv("AOAI_EMBEDDING_DEPLOYMENT")
 
@@ -85,67 +88,52 @@ def generate_embedding(text):
         print(f"Error in Embedding: {e}")
         return None
 
-def save_to_json(new_records, json_file="image_index.json"):
-    # Load existing data if it exists
-    if os.path.exists(json_file):
-        try:
-            with open(json_file, "r", encoding='utf-8') as f:
-                data = json.load(f)
-        except json.JSONDecodeError:
-            data = []
-    else:
-        data = []
-
-    # Add new record
-    data.extend(new_records)
-    
-    with open(json_file, "w", encoding='utf-8') as f:
-        json.dump(data, f, indent=4)
-        
-    print(f"Saved {len(new_records)} new records to {json_file}. Total DB size: {len(data)}")
-
-# --- Main Execution Loop ---
-if __name__ == "__main__":
-    IMAGE_FOLDER = "Images"
+def process_image_pipeline(image_folder, user_id):
+    """Complete image processing pipeline"""
     processed_records = []
 
     # Verify folder exists
-    if not os.path.exists(IMAGE_FOLDER):
-        print(f"Error: Folder '{IMAGE_FOLDER}' not found.")
-        exit()
+    if not os.path.exists(image_folder):
+        print(f"Error: Folder '{image_folder}' not found.")
+        return []
 
     # Loop through all files in the folder
-    for filename in os.listdir(IMAGE_FOLDER):
+    for filename in os.listdir(image_folder):
         if filename.lower().endswith(('.png', '.jpg', '.jpeg', '.webp')):
-            image_path = os.path.join(IMAGE_FOLDER, filename)
+            image_path = os.path.join(image_folder, filename)
             
             print(f"\n--- Processing: {filename} ---")
             
-            # 1. Describe
+            # 1. Upload to Azure Blob Storage
+            file_url = upload_to_blob(image_path, filename, user_id)
+            print(f"Uploaded to: {file_url}")
+            
+            # 2. Describe
             description = generate_image_description(image_path)
             if not description: continue
 
-            # 2. Embed
+            # 3. Embed
             vector = generate_embedding(description)
             if not vector: continue
 
-            # 3. Prepare Record
+            # 4. Prepare Record
             record = {
-                "id": str(uuid.uuid4()),
-                "file_path": image_path,
+                "file_url": file_url,
                 "file_name": filename,
-                "indexed_at": datetime.now().isoformat(),
+                "file_type": "image",
                 "content": description,
                 "embedding": vector
             }
             processed_records.append(record)
             
-            # Sleep briefly to avoid hitting rate limits too fast
+            # Sleep briefly to avoid hitting rate limits
             time.sleep(1)
 
-    # 4. Save All at Once
+    # 5. Save to MongoDB
     if processed_records:
-        save_to_json(processed_records)
-        print("\nBatch Indexing Complete!")
+        save_to_db(processed_records, user_id)
+        print(f"Pipeline Complete! Processed {len(processed_records)} images.")
     else:
         print("\nNo images were processed.")
+    
+    return processed_records
