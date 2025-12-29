@@ -79,10 +79,16 @@ const Landing = () => {
           </div>
           <div className="nav-actions">
             <button 
-              className="nav-btn"
+              className="nav-btn secondary"
               onClick={() => navigate('/login')}
             >
-              Sign In
+              Login
+            </button>
+            <button 
+              className="nav-btn primary"
+              onClick={() => navigate('/login')}
+            >
+              Sign Up
             </button>
           </div>
         </div>
@@ -265,9 +271,6 @@ const Landing = () => {
             <div className="footer-brand">
               <span className="brand-name">VestraS</span>
               <p>Smart content storage for the modern world</p>
-              <div className="footer-social">
-                <span>Follow us for updates</span>
-              </div>
             </div>
             
             <div className="footer-links-grid">
@@ -312,14 +315,11 @@ const Landing = () => {
               </div>
             </div>
           </div>
+          
+          <div className="footer-bottom">
+            <span>© 2024 VestraS. All rights reserved.</span>
+          </div>
         </div>
-        
-        <div className="footer-bottom">
-            <div className="footer-bottom-center">
-              <span>© 2024 VestraS. All rights reserved.</span>
-            </div>
-        </div>
-        
       </footer>
     </div>
   );

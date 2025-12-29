@@ -33,24 +33,39 @@
 
 .nav-actions {
   display: flex;
-  gap: 16px;
+  gap: 12px;
 }
 
 .nav-btn {
   padding: 8px 20px;
-  background: none;
-  border: 1px solid #3f3f46;
   border-radius: 8px;
-  color: #d4d4d8;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s;
+  border: none;
 }
 
-.nav-btn:hover {
+.nav-btn.secondary {
+  background: none;
+  border: 1px solid #3f3f46;
+  color: #d4d4d8;
+}
+
+.nav-btn.secondary:hover {
   border-color: #6366f1;
   color: #6366f1;
+}
+
+.nav-btn.primary {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  border: none;
+}
+
+.nav-btn.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
 }
 
 /* Hero Section */
@@ -481,31 +496,58 @@
 .footer-content {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 60px 24px 24px;
+  padding: 48px 24px 24px;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 60px;
+  margin-bottom: 32px;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-brand .brand-name {
+  font-size: 28px;
+  font-weight: bold;
+  color: #6366f1;
+  letter-spacing: -0.025em;
+}
+
+.footer-brand p {
+  color: #a1a1aa;
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
 }
 
 .footer-links-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 40px;
-  margin-bottom: 40px;
+  gap: 32px;
 }
 
 .footer-column h4 {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
   color: #ffffff;
   margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .footer-column ul {
   list-style: none;
   padding: 0;
   margin: 0;
-}
-
-.footer-column li {
-  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .footer-column a {
@@ -513,6 +555,7 @@
   text-decoration: none;
   font-size: 14px;
   transition: color 0.2s;
+  padding: 4px 0;
 }
 
 .footer-column a:hover {
@@ -521,7 +564,7 @@
 
 .footer-bottom {
   text-align: center;
-  padding: 20px 0;
+  padding: 24px 0;
   border-top: 1px solid #27272a;
 }
 
@@ -545,6 +588,11 @@
   .features-grid {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+  
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 40px;
   }
   
   .footer-links-grid {

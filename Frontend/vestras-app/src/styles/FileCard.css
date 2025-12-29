@@ -1,37 +1,41 @@
 /* FileCard Component Styles */
 .file-card {
   background-color: #18181b;
-  border-radius: 12px;
+  border-radius: 16px;
   border: 1px solid #27272a;
   overflow: hidden;
-  transition: all 0.2s;
+  transition: all 0.3s ease;
   position: relative;
   cursor: pointer;
 }
 
 .file-card:hover {
-  border-color: rgba(99, 102, 241, 0.3);
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border-color: #6366f1;
+  box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15);
+  transform: translateY(-4px);
 }
 
 .file-preview {
-  height: 128px;
+  height: 140px;
   width: 100%;
-  background-color: #000000;
+  background: linear-gradient(135deg, #09090b 0%, #18181b 100%);
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border-bottom: 1px solid rgba(39, 39, 42, 0.5);
+  border-bottom: 1px solid #27272a;
 }
 
 .file-preview img {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.8;
-  transition: all 0.5s;
+  opacity: 0.9;
+  transition: all 0.4s ease;
 }
 
 .file-card:hover .file-preview img {
@@ -40,36 +44,43 @@
 }
 
 .file-icon-container {
-  padding: 16px;
-  border-radius: 50%;
-  background-color: rgba(39, 39, 42, 0.5);
-  transition: transform 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  transition: all 0.3s ease;
 }
 
 .file-card:hover .file-icon-container {
-  transform: scale(1.1);
+  transform: scale(1.15);
+  background: rgba(99, 102, 241, 0.15);
+  border-color: rgba(99, 102, 241, 0.3);
 }
 
 .file-content {
-  padding: 12px;
+  padding: 16px;
 }
 
 .file-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
 .file-name {
   font-size: 14px;
-  font-weight: 500;
-  color: #e4e4e7;
+  font-weight: 600;
+  color: #f4f4f5;
   flex: 1;
   padding-right: 8px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  line-height: 1.4;
 }
 
 .file-menu {
@@ -78,9 +89,9 @@
   border: none;
   cursor: pointer;
   opacity: 0;
-  transition: opacity 0.2s;
-  padding: 4px;
-  border-radius: 4px;
+  transition: all 0.2s ease;
+  padding: 6px;
+  border-radius: 6px;
 }
 
 .file-card:hover .file-menu {
@@ -88,34 +99,78 @@
 }
 
 .file-menu:hover {
-  color: white;
-  background-color: #27272a;
+  color: #f4f4f5;
+  background-color: #3f3f46;
 }
 
 .file-size {
   font-size: 12px;
-  color: #71717a;
-  margin-bottom: 8px;
+  color: #a1a1aa;
+  margin-bottom: 12px;
+  font-weight: 500;
 }
 
 .file-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 6px;
 }
 
 .file-tag {
   font-size: 10px;
-  padding: 2px 6px;
-  border-radius: 4px;
-  border: 1px solid #3f3f46;
-  background-color: #27272a;
-  color: #a1a1aa;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(99, 102, 241, 0.1);
+  color: #c7d2fe;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  transition: all 0.2s ease;
 }
 
-/* File Icons */
-.file-icon.pdf { color: #ef4444; }
-.file-icon.image { color: #a855f7; }
-.file-icon.slide { color: #f97316; }
-.file-icon.video { color: #ec4899; }
-.file-icon.default { color: #3b82f6; }
+.file-tag:hover {
+  background: rgba(99, 102, 241, 0.2);
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+/* File Icons with better colors */
+.file-icon.pdf { 
+  color: #ef4444;
+  filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.3));
+}
+
+.file-icon.image { 
+  color: #a855f7;
+  filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.3));
+}
+
+.file-icon.slide { 
+  color: #f97316;
+  filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.3));
+}
+
+.file-icon.video { 
+  color: #ec4899;
+  filter: drop-shadow(0 0 8px rgba(236, 72, 153, 0.3));
+}
+
+.file-icon.default { 
+  color: #6366f1;
+  filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.3));
+}
+
+/* Enhanced hover effects */
+.file-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.file-card:hover::before {
+  opacity: 1;
+}

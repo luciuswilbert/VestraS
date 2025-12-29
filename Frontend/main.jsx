@@ -289,7 +289,12 @@ const AiVaultDashboard = () => {
               {viewMode === 'grid' ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                   {files.map((file) => (
-                    <FileCard key={file.id} file={file} />
+                    <FileCard 
+                      key={file.id} 
+                      file={file} 
+                      onFileClick={(file) => console.log('File clicked:', file)}
+                      onMenuClick={(file) => console.log('File menu clicked:', file)}
+                    />
                   ))}
                   {/* Empty State / Upload Card */}
                   <div className="border border-dashed border-zinc-800 rounded-xl flex flex-col items-center justify-center min-h-[160px] text-zinc-500 hover:text-indigo-400 hover:border-indigo-500/50 hover:bg-zinc-900/30 transition-all cursor-pointer">
@@ -381,25 +386,19 @@ const FileIcon = ({ type }) => {
   }
 };
 
-const FileCard = ({ file }) => (
-  <div className="group relative bg-zinc-900 rounded-xl border border-zinc-800 hover:border-indigo-500/30 overflow-hidden hover:shadow-xl hover:shadow-indigo-500/10 transition-all duration-200">
+const FileCard = ({ file, onFileClick, onMenuClick }) => (
+  <div className="group relative bg-zinc-900 rounded-xl border border-zinc-800 hover:border-indigo-500/30 overflow-hidden hover:shadow-xl hover:shadow-indigo-500/10 transition-all duration-200 cursor-pointer" onClick={() => onFileClick?.(file)}>
     {/* Preview/Icon Area */}
     <div className="h-32 w-full bg-black relative flex items-center justify-center overflow-hidden border-b border-zinc-800/50">
       {file.preview ? (
         <img src={file.preview} alt={file.name} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" />
       ) : (
         <div className="transform group-hover:scale-110 transition-transform duration-300">
-           {/* Large Icon Fallback */}
            <div className="p-4 rounded-full bg-zinc-800/50">
              <FileIcon type={file.type} />
            </div>
         </div>
       )}
-      
-      {/* Selection Checkbox (Visible on hover) */}
-      <div className="absolute top-2 left-2 opacity-0 group-hover:opacity-100 transition-opacity">
-        <div className="w-5 h-5 rounded border border-zinc-500 bg-zinc-900 hover:border-indigo-500 cursor-pointer"></div>
-      </div>
     </div>
 
     {/* Content Area */}
@@ -408,7 +407,13 @@ const FileCard = ({ file }) => (
         <h3 className="text-sm font-medium text-zinc-200 truncate pr-2 flex-1" title={file.name}>
           {file.name}
         </h3>
-        <button className="text-zinc-500 hover:text-white opacity-0 group-hover:opacity-100 transition-opacity">
+        <button 
+          className="text-zinc-500 hover:text-white opacity-0 group-hover:opacity-100 transition-opacity"
+          onClick={(e) => {
+            e.stopPropagation();
+            onMenuClick?.(file);
+          }}
+        >
           <MoreVertical size={14} />
         </button>
       </div>
@@ -417,7 +422,7 @@ const FileCard = ({ file }) => (
 
       {/* Tags */}
       <div className="flex flex-wrap gap-1">
-        {file.tags.slice(0, 2).map((tag, i) => (
+        {file.tags?.slice(0, 2).map((tag, i) => (
           <span 
             key={i} 
             className="text-[10px] px-1.5 py-0.5 rounded border bg-zinc-800 border-zinc-700 text-zinc-400"

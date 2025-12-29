@@ -12,7 +12,7 @@ const FileCard = ({ file, onFileClick, onMenuClick }) => {
   return (
     <div className="file-card" onClick={() => onFileClick?.(file)}>
       {/* Preview/Icon Area */}
-      <div className="file-preview">
+      <div style={{ height: '140px', width: '100%' }} className="file-preview">
         {file.preview ? (
           <img src={file.preview} alt={file.name} />
         ) : (
