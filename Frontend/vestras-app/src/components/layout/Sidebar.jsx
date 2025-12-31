@@ -70,16 +70,16 @@ const Sidebar = ({
           {/* Utility Group */}
           <div className="nav-section">
             <div className="nav-header">Organize</div>
-            <NavItem icon={<Clock size={18} />} label="Recent" />
-            <NavItem icon={<Star size={18} />} label="Starred" />
-            <NavItem icon={<Trash2 size={18} />} label="Trash" />
+            <NavItem icon={<Clock size={18} />} label="Recent" active={activeTab === 'recent'} onClick={() => handleNavigation('recent', '/dashboard')} />
+            <NavItem icon={<Star size={18} />} label="Starred" active={activeTab === 'starred'} onClick={() => handleNavigation('starred', '/dashboard')} />
+            <NavItem icon={<Trash2 size={18} />} label="Trash" active={activeTab === 'trash'} onClick={() => handleNavigation('trash', '/dashboard')} />
           </div>
 
           {/* AI Group */}
           <div className="nav-section">
             <div className="nav-header">Intelligence</div>
-            <NavItem icon={<Sparkles size={18} />} label="Vestra Chat" hasIndicator />
-            <NavItem icon={<FolderOpen size={18} />} label="Smart Collections" />
+            <NavItem icon={<Sparkles size={18} />} label="Vestra Chat" hasIndicator active={activeTab === 'chat'} onClick={() => handleNavigation('chat', '/chat')} />
+            <NavItem icon={<FolderOpen size={18} />} label="Smart Collections" active={activeTab === 'smart-collections'} onClick={() => handleNavigation('smart-collections', '/smart-collections')} />
           </div>
 
           {/* Storage Meter */}

@@ -173,26 +173,26 @@
 /* Upload Card */
 .upload-card {
   border: 2px dashed #27272a;
-  border-radius: 12px;
-  padding: 32px;
+  border-radius: 16px;
+  background-color: #18181b;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 160px;
+  min-height: 260px;
   color: #71717a;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.3s;
 }
 
 .upload-card:hover {
   color: #818cf8;
   border-color: rgba(99, 102, 241, 0.5);
-  background-color: rgba(24, 24, 27, 0.3);
+  background-color: rgba(24, 24, 27, 0.5);
 }
 
 .upload-card .icon {
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .upload-card span {

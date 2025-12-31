@@ -5,6 +5,8 @@ import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import Upload from './pages/Upload';
 import Search from './pages/Search';
+import VestraChat from './pages/VestraChat';
+import SmartCollections from './pages/SmartCollections';
 import './styles/App.css';
 
 const App = () => {
@@ -82,10 +84,28 @@ const App = () => {
           />
           
           <Route 
+            path="/chat" 
+            element={
+              isAuthenticated ? 
+              <VestraChat user={user} onLogout={logout} /> : 
+              <Navigate to="/login" replace />
+            } 
+          />
+          
+          <Route 
             path="/search" 
             element={
               isAuthenticated ? 
               <Search user={user} onLogout={logout} /> : 
+              <Navigate to="/login" replace />
+            } 
+          />
+          
+          <Route 
+            path="/smart-collections" 
+            element={
+              isAuthenticated ? 
+              <SmartCollections user={user} onLogout={logout} /> : 
               <Navigate to="/login" replace />
             } 
           />

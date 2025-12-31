@@ -25,6 +25,7 @@
   justify-content: center;
   overflow: hidden;
   border-bottom: 1px solid #27272a;
+  border-radius: 16px 16px 0 0;
 }
 
 .file-preview img {
@@ -62,6 +63,7 @@
 
 .file-content {
   padding: 16px;
+  position: relative;
 }
 
 .file-header {
@@ -101,6 +103,88 @@
 .file-menu:hover {
   color: #f4f4f5;
   background-color: #3f3f46;
+}
+
+.file-menu-container {
+  position: relative;
+}
+
+.file-menu-dropdown {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  margin-bottom: 4px;
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  min-width: 140px;
+  overflow: hidden;
+}
+
+.file-menu-dropdown button {
+  width: 100%;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  color: #f4f4f5;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s ease;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.file-menu-dropdown button:hover {
+  background-color: #27272a;
+}
+
+.confirm-popup {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  margin-bottom: 4px;
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  z-index: 1001;
+  padding: 12px;
+  min-width: 140px;
+}
+
+.confirm-popup p {
+  margin: 0 0 8px 0;
+  font-size: 12px;
+  color: #f4f4f5;
+}
+
+.confirm-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.confirm-yes, .confirm-no {
+  flex: 1;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.confirm-yes {
+  background: #ef4444;
+  color: white;
+}
+
+.confirm-no {
+  background: #3f3f46;
+  color: #f4f4f5;
 }
 
 .file-size {
