@@ -19,28 +19,28 @@ class VectorSearchDB:
         )
         self._ensure_database_exists()
 
-        def _get_client(self):
-            username = os.getenv("MONGODB_USERNAME")
-            password = os.getenv("MONGODB_PASSWORD")
-            host = os.getenv("MONGODB_HOST")
+    def _get_client(self):
+        username = os.getenv("MONGODB_USERNAME")
+        password = os.getenv("MONGODB_PASSWORD")
+        host = os.getenv("MONGODB_HOST")
 
-            encoded_password = quote_plus(password)
-            uri = f"mongodb+srv://{username}:{encoded_password}@{host}/?tls=true&authMechanism=SCRAM-SHA-256&retrywrites=false&maxIdleTimeMS=120000"
+        encoded_password = quote_plus(password)
+        uri = f"mongodb+srv://{username}:{encoded_password}@{host}/?tls=true&authMechanism=SCRAM-SHA-256&retrywrites=false&maxIdleTimeMS=120000"
 
-            return pymongo.MongoClient(uri)
+        return pymongo.MongoClient(uri)
 
 
-        def _ensure_database_exists(self):
-            """Ensure database and collection exist, create vector index if needed"""
-            try:
-                # Test connection and create collection if it doesn't exist
-                self.collection.create_index("file_name")
-                print(f"Database 'VectorDB' and collection '{self.user_id}' ready")
+    def _ensure_database_exists(self):
+        """Ensure database and collection exist, create vector index if needed"""
+        try:
+            # Test connection and create collection if it doesn't exist
+            self.collection.create_index("file_name")
+            print(f"Database 'VectorDB' and collection '{self.user_id}' ready")
 
-                # Setup vector index
-                self.setup_vector_index()
-            except Exception as e:
-                print(f"Database setup: {e}")
+            # Setup vector index
+            self.setup_vector_index()
+        except Exception as e:
+            print(f"Database setup: {e}")
 
     def setup_vector_index(self):
         """Create vector index for Cosmos DB"""
@@ -122,7 +122,7 @@ def save_to_db(new_records, user_id):
 
 
 def search(query: str, user_id: str, content_type: str = None, top_k: int = 5):
-    """Search content using MongoDB Atlas Vector Search"""
+    """Search content using Azure Cosmos DB for MongoDB (vCore) vector search"""
     print(f"\nSearching for: '{query}'...")
     
     db = VectorSearchDB(user_id)
