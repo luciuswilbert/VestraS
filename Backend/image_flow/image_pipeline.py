@@ -8,7 +8,7 @@ from openai import AzureOpenAI
 from dotenv import load_dotenv
 import sys
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
-from Backend.db import save_to_db
+from db import save_to_db
 from upload import upload_to_blob
 
 load_dotenv()
@@ -137,3 +137,12 @@ def process_image_pipeline(image_folder, user_id):
         print("\nNo images were processed.")
     
     return processed_records
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Index a folder of images into VestraS")
+    parser.add_argument("folder", help="Folder that contains .png/.jpg/.jpeg/.webp images")
+    parser.add_argument("user_id", help="User id: blob folder prefix and MongoDB collection name")
+    args = parser.parse_args()
+    process_image_pipeline(args.folder, args.user_id)
